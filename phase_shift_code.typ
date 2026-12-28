@@ -1,20 +1,27 @@
 #import "@preview/physica:0.9.8": *
+#import "msdl.typ": msdl
 
-// #let ketbra(gap: -0.24em, ..args) = {
-//   let (x, y) = (args.pos().first(), args.pos().last())
-//   $lr(| #x class("closing", mid(chevron.r)) #h(gap) class("opening", mid(chevron.l)) #y |)$
-// }
 #let ns = h(-1.5em)
 
-#set document(
-  title: [Solving the Lippmann-Schwinger equation]
+#show: msdl.with(
+  title: "Direct Inversion of the Lippmann-Schwinger Equation",
+  authors: (
+    (
+      "Lyding Brumm",
+      "IKP Theory Centre - TU Darmstadt",
+      "lukas.brumm@tu-darmstadt.de",
+    ),
+  ),
+  abstract: "The Lippmann-Schwinger equation was put forward in 1950 by"+
+  "Lippmann and Schwinger and is an alternative form of expressing"+
+  "the Schroedinger-equation to solve scattering problems more easily."+
+  "The Lippmann-Schwinger equation is derived from the Schroedinger"+
+  "equation and a numerical direct inversion discussed and implemented."+
+  "The code is verified by computing the pp-, np, nn-scattering"+
+  "for the N3LO-EM500 potential and comparing it against the NN-online"+
+  "library.",
+  columns: 1,
 )
-#title()
-
-#heading()[Introduction]
-The Lippmann-Schwinger equation was put forward in 1950 by Lippmann and Schwinger
-and is an alternative form of expressing the Schroedinger-equation which is
-better suited for scattering problems.
 
 #heading()[Theoretical Derivation]
 Starting with
